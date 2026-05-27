@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+				padding: 14px 16px;
+				width: 280px;
+				margin: 0;
+				color: #1f2328;
+			}
+			h3 {
+				margin: 0 0 4px;
+				font-size: 15px;
+			}
+			.tab-status {
+				font-size: 12px;
+				color: #59636e;
+				margin-bottom: 12px;
+				word-break: break-all;
+				line-height: 1.4;
+			}
+			.tab-status.on {
+				color: #1a7f37;
+				font-weight: 600;
+			}
+			.actions {
+				display: flex;
+				gap: 8px;
+				margin-bottom: 14px;
+			}
+			.actions button {
+				flex: 1;
+				padding: 8px 12px;
+				font-size: 14px;
+				font-weight: 600;
+				border: 0;
+				border-radius: 6px;
+				cursor: pointer;
+				color: #fff;
+			}
+			#start {
+				background: #1f883d;
+			}
+			#start:hover {
+				background: #1a7f37;
+			}
+			#start:disabled {
+				background: #94d3a2;
+				cursor: not-allowed;
+			}
+			#stop {
+				background: #cf222e;
+			}
+			#stop:hover {
+				background: #a40e26;
+			}
+			#stop:disabled {
+				background: #f1a4ac;
+				cursor: not-allowed;
+			}
+			.row {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				margin: 8px 0;
+				font-size: 13px;
+			}
+			label {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin: 8px 0;
+				font-size: 13px;
+				line-height: 1.4;
+			}
+			input[type='number'] {
+				width: 64px;
+				padding: 3px 6px;
+				font-size: 13px;
+			}
+			.divider {
+				border-top: 1px solid #d0d7de;
+				margin: 12px 0 8px;
+			}
+			.hint {
+				font-size: 11px;
+				color: #59636e;
+				margin-top: 10px;
+				line-height: 1.4;
+			}
+			.status {
+				font-size: 11px;
+				color: #1a7f37;
+				margin-top: 6px;
+				min-height: 14px;
+				transition: opacity 0.6s;
+			}
+			.runnow {
+				margin-top: 4px;
+				padding: 5px 10px;
+				font-size: 12px;
+				background: #f6f8fa;
+				border: 1px solid #d0d7de;
+				border-radius: 6px;
+				cursor: pointer;
+			}
+		</style>
+	</head>
+	<body>
+		<h3>GitHub Auto Rebase</h3>
+		<div class="tab-status" id="tabStatus">Checking current tab…</div>
+
+		<div class="actions">
+			<button id="start">Start</button>
+			<button id="stop">Stop</button>
+		</div>
+
+		<div class="row">
+			<span>Interval</span>
+			<input type="number" id="intervalSec" min="30" max="3600" />
+			<span>sec (min 30)</span>
+		</div>
+
+		<label><input type="checkbox" id="keepTabsAlive" /> Prevent Chrome from discarding active PR tabs</label>
+		<label><input type="checkbox" id="showToast" /> Show toast on click</label>
+		<label><input type="checkbox" id="debug" /> Debug logs in console</label>
+
+		<button class="runnow" id="runNow">Run now on this tab</button>
+
+		<div class="status" id="status"></div>
+		<div class="divider"></div>
+		<div class="hint">Click <b>Start</b> while viewing a PR. Only this tab will be auto-rebased. Works in the background and while Chrome is minimized. Stops automatically if you navigate away or close the tab.</div>
+
+		<script src="popup.js"></script>
+	</body>
+</html>

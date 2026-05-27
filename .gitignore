@@ -1,0 +1,4 @@
+.icon-venv/
+.DS_Store
+*.zip
+node_modules/
