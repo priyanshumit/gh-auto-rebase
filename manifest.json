@@ -3,6 +3,7 @@
 	"name": "GitHub Auto Rebase",
 	"version": "1.0.0",
 	"description": "Auto-clicks Update with rebase on the GitHub PR tab you start it on. Runs in the background and works even when Chrome is minimized.",
+	"homepage_url": "https://github.com/priyanshumit/gh-auto-rebase",
 	"permissions": ["storage", "alarms", "tabs", "scripting"],
 	"host_permissions": ["https://github.com/*"],
 	"background": {

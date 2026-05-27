@@ -86,4 +86,5 @@ We certify that:
 - We do not use or transfer user data for purposes unrelated to our extension's single purpose.
 - We do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-Privacy policy URL: (link to PRIVACY.md hosted on the public GitHub repo)
+Privacy policy URL: https://github.com/priyanshumit/gh-auto-rebase/blob/main/PRIVACY.md
+Source URL: https://github.com/priyanshumit/gh-auto-rebase
