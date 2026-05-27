@@ -78,21 +78,19 @@
 			sibling = sibling.nextElementSibling
 		}
 
-		const root =
+		const container =
 			mainBtn.closest('[data-component="ButtonGroup"]') ||
 			mainBtn.closest('[class*="ButtonGroup"]') ||
 			mainBtn.closest('.BtnGroup') ||
-			mainBtn.closest('details') ||
-			mainBtn.parentElement?.parentElement ||
-			mainBtn.parentElement
-		if (!root) return null
+			mainBtn.closest('details')
+		if (!container) return null
 
 		const haspopup = Array.from(
-			root.querySelectorAll('[aria-haspopup="true"], [aria-haspopup="menu"], [aria-haspopup="listbox"]')
+			container.querySelectorAll('[aria-haspopup="true"], [aria-haspopup="menu"], [aria-haspopup="listbox"]')
 		).filter((c) => c !== mainBtn && !mainBtn.contains(c) && !c.contains(mainBtn))
 		if (haspopup.length) return haspopup[0]
 
-		const candidates = Array.from(root.querySelectorAll('button, summary')).filter(
+		const candidates = Array.from(container.querySelectorAll('button, summary')).filter(
 			(c) => c !== mainBtn && !mainBtn.contains(c) && !c.contains(mainBtn)
 		)
 		for (const c of candidates) {
@@ -100,8 +98,8 @@
 				c.getAttribute('aria-label') ||
 				c.getAttribute('title') ||
 				(c.textContent || '').trim()
-			if (/merge|update|rebase|option|caret|dropdown|more/i.test(label)) return c
 			if (label === '' && c.querySelector('svg')) return c
+			if (/dropdown|caret|more options/i.test(label)) return c
 		}
 		return null
 	}
@@ -137,9 +135,19 @@
 
 			if (matches.length) {
 				matches.sort((a, b) => {
+					const ta = (a.textContent || '').replace(/\s+/g, ' ').trim()
+					const tb = (b.textContent || '').replace(/\s+/g, ' ').trim()
+					const aExact = ta === 'Update with rebase' ? 0 : 1
+					const bExact = tb === 'Update with rebase' ? 0 : 1
+					if (aExact !== bExact) return aExact - bExact
+
+					const aMenu = /menuitem|option/.test(a.getAttribute('role') || '') ? 0 : 1
+					const bMenu = /menuitem|option/.test(b.getAttribute('role') || '') ? 0 : 1
+					if (aMenu !== bMenu) return aMenu - bMenu
+
 					const ra = a.getBoundingClientRect()
 					const rb = b.getBoundingClientRect()
-					return ra.width * ra.height - rb.width * rb.height
+					return rb.width * rb.height - ra.width * ra.height
 				})
 				log(settings, 'clicking match:', matches[0].outerHTML.slice(0, 300))
 				fullClick(matches[0])

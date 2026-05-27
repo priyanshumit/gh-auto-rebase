@@ -106,7 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	})
 
 	$('runNow').addEventListener('click', () => {
-		chrome.runtime.sendMessage({ type: 'force-tick' }, () => {
+		if (!currentTab) return
+		chrome.runtime.sendMessage({ type: 'force-tick', tabId: currentTab.id }, () => {
 			const status = $('status')
 			status.textContent = 'Ticked'
 			status.style.opacity = '1'
